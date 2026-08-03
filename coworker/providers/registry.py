@@ -550,6 +550,13 @@ DESCRIPTORS: list[ProviderDescriptor] = [
         recommended_model="z-ai/glm-5.2",
         env_key="OPENROUTER_API_KEY",
     ),
+    _compat(
+        "novita",
+        "Novita AI",
+        base_url="https://api.novita.ai/openai/v1",
+        recommended_model="zai-org/glm-5.2",
+        env_key="NOVITA_API_KEY",
+    ),
     ProviderDescriptor(
         name="ollama",
         title="Ollama (local models)",

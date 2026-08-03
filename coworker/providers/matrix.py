@@ -16,7 +16,7 @@ where the vendor spec wasn't re-checked stay ``None`` — the meter simply hides
 showing a made-up denominator. Values entered 2026-07-28 from vendor docs; verify alongside
 the id refresh.
 
-Resellers: Together + Fireworks + OpenRouter. TODO: add Groq entries here AND its
+Resellers: Together + Fireworks + OpenRouter + Novita. TODO: add Groq entries here AND its
 descriptor in ``registry.py`` once the current provider surface is tested — deliberately
 deferred to bound how much needs verifying at once.
 """
@@ -156,6 +156,18 @@ MATRIX: dict[str, ModelEntry] = {
     ),
     "openrouter:meta-llama/llama-4-maverick": ModelEntry(
         "Llama 4 Maverick · via OpenRouter", _AGENTIC, 1_000_000
+    ),
+    # Novita ids are lowercase `<org>/<model>` (checked against their /v1/models catalog
+    # 2026-08-04); same labs as the other resellers, one key for all of them.
+    "novita:zai-org/glm-5.2": ModelEntry("GLM-5.2 · via Novita", _AGENTIC, 128_000),
+    "novita:moonshotai/kimi-k2.6": ModelEntry(
+        "Kimi K2.6 · via Novita", _AGENTIC, 256_000
+    ),
+    "novita:deepseek/deepseek-v4-pro": ModelEntry(
+        "DeepSeek V4 Pro · via Novita", _AGENTIC, 128_000
+    ),
+    "novita:meta-llama/llama-4-maverick-17b-128e-instruct-fp8": ModelEntry(
+        "Llama 4 Maverick · via Novita", _AGENTIC, 1_000_000
     ),
     # -- cloud accounts (models running in the user's own AWS/GCP) ----------------
     # Bedrock ids carry a family segment (claude/ → native Anthropic path, other/ →
