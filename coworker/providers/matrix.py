@@ -159,15 +159,20 @@ MATRIX: dict[str, ModelEntry] = {
     ),
     # Novita ids are lowercase `<org>/<model>` (checked against their /v1/models catalog
     # 2026-08-04); same labs as the other resellers, one key for all of them.
-    "novita:zai-org/glm-5.2": ModelEntry("GLM-5.2 · via Novita", _AGENTIC, 128_000),
-    "novita:moonshotai/kimi-k2.6": ModelEntry(
-        "Kimi K2.6 · via Novita", _AGENTIC, 256_000
+    # Kimi K3 has native visual understanding; PDFs unverified over the compat
+    # surface, so it falls back via pdf_support.py like the other resellers.
+    "novita:moonshotai/kimi-k3": ModelEntry(
+        "Kimi K3 · via Novita",
+        ModelCapabilities(
+            tools=True, vision=True, parallel_tool_calls=True, streaming=True
+        ),
+        1_048_576,
     ),
-    "novita:deepseek/deepseek-v4-pro": ModelEntry(
-        "DeepSeek V4 Pro · via Novita", _AGENTIC, 128_000
+    "novita:zai-org/glm-5.2": ModelEntry(
+        "GLM-5.2 · via Novita", _AGENTIC, 1_048_576
     ),
-    "novita:meta-llama/llama-4-maverick-17b-128e-instruct-fp8": ModelEntry(
-        "Llama 4 Maverick · via Novita", _AGENTIC, 1_000_000
+    "novita:deepseek/deepseek-v4-flash-0731": ModelEntry(
+        "DeepSeek V4 Flash 0731 · via Novita", _AGENTIC, 1_048_576
     ),
     # -- cloud accounts (models running in the user's own AWS/GCP) ----------------
     # Bedrock ids carry a family segment (claude/ → native Anthropic path, other/ →

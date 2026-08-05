@@ -554,7 +554,7 @@ DESCRIPTORS: list[ProviderDescriptor] = [
         "novita",
         "Novita AI",
         base_url="https://api.novita.ai/openai/v1",
-        recommended_model="zai-org/glm-5.2",
+        recommended_model="moonshotai/kimi-k3",
         env_key="NOVITA_API_KEY",
     ),
     ProviderDescriptor(
